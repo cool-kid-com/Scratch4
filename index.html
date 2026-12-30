@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scratch 4 — 2D + 3D block editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div><h1>Scratch 4</h1><span id="save-state">Ready</span></div>
+    </div>
+    <input id="project-name" class="project-name" value="My Scratch 4 project" aria-label="Project name">
+    <div class="header-actions">
+      <button id="new" class="header-button">New</button>
+      <label class="header-button file-button">Open<input id="open" type="file" accept=".sb3,.sb4,.sb2,.json" hidden></label>
+      <button id="save" class="header-button">Save .sb4</button>
+      <span class="header-divider"></span>
+      <button id="go" class="run-button" title="Run project">▶ <span>Run</span></button>
+      <button id="stop" class="stop-button" title="Stop project">■</button>
+    </div>
+  </header>
+  <main id="editor-main">
+    <aside id="left-panel">
+      <nav id="category-bar" aria-label="Block categories"></nav>
+      <section id="block-palette">
+        <div id="palette-head"></div>
+        <div id="palette-content"></div>
+      </section>
+    </aside>
+    <section id="center-panel">
+      <div id="tabs" role="tablist"></div>
+      <div id="code-toolbar">
+        <button id="hat" class="tool-button">＋ New script</button>
+        <button id="fit" class="tool-button">Fit view</button>
+        <span class="workspace-hint">Drag the dotted script handle to place scripts anywhere</span>
+        <button id="extensions" class="tool-button extension-toolbar-button">Extensions</button>
+      </div>
+      <div id="work"></div>
+    </section>
+    <aside id="right-panel">
+      <div class="stage-wrap">
+        <canvas id="stage" width="960" height="720" tabindex="0" aria-label="Scratch stage"></canvas>
+        <div class="stage-caption">Stage · 480 × 360</div>
+      </div>
+      <div class="stage-controls"><button id="add">＋ Sprite</button><button id="del">Delete sprite</button></div>
+      <section class="side-section sprites-section"><h2>Sprites</h2><div id="sprites"></div></section>
+      <section class="side-section props-section"><h2>Sprite properties</h2><div id="props"></div></section>
+    </aside>
+  </main>
+  <div id="toast-host" aria-live="polite"></div>
+  <script src="cat.js"></script>
+  <script src="assets.js"></script>
+  <script src="blocks.js"></script>
+  <script src="editors.js"></script>
+  <script src="importer.js"></script>
+  <script src="app.js"></script>
+  <script src="editor.js"></script>
+  <script src="runtime.js"></script>
+  <script src="bootstrap.js"></script>
+</body>
+</html>
